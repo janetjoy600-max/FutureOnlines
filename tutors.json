@@ -1,0 +1,74 @@
+[
+{
+"id": "t1",
+"name": "Amina Diop",
+"avatar": "https://i.pravatar.cc/120?img=5",
+"languages": ["English", "French"],
+"subjects": ["English", "French"],
+"rate_cfa": 6000,
+"rating": 4.9,
+"bio": "Certified TEFL teacher with 6+ years helping kids (3–18) build confidence.",
+"availability": ["Mon 16:00", "Wed 10:00", "Sat 11:30"],
+"video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+},
+{
+"id": "t2",
+"name": "Jean Morel",
+"avatar": "https://i.pravatar.cc/120?img=15",
+"languages": ["French", "English"],
+"subjects": ["French"],
+"rate_cfa": 5500,
+"rating": 4.7,
+"bio": "Prof de français spécialisé FLE, préparation DELF/DALF jeune public.",
+"availability": ["Tue 15:00", "Thu 17:30", "Sun 10:00"],
+"video": ""
+},
+{
+"id": "t3",
+"name": "Lucía Ramos",
+"avatar": "https://i.pravatar.cc/120?img=32",
+"languages": ["Spanish", "English"],
+"subjects": ["Spanish"],
+"rate_cfa": 5800,
+"rating": 4.8,
+"bio": "Spanish for kids with games, songs, and storytelling.",
+"availability": ["Mon 18:00", "Fri 16:30"],
+"video": ""
+},
+{
+"id": "t4",
+"name": "Wei Zhang",
+"avatar": "https://i.pravatar.cc/120?img=47",
+"languages": ["Chinese", "English"],
+"subjects": ["Chinese"],
+"rate_cfa": 6500,
+"rating": 4.9,
+"bio": "Mandarin for beginners to HSK—fun, visual, and interactive.",
+"availability": ["Wed 14:00", "Sat 09:00"],
+"video": ""
+},
+{
+"id": "t5",
+"name": "Nadia B.",
+"avatar": "https://i.pravatar.cc/120?img=22",
+"languages": ["English", "French", "Spanish"],
+"subjects": ["English", "Spanish"],
+"rate_cfa": 6200,
+"rating": 4.8,
+"bio": "Bilingual tutor; focus on pronunciation and speaking confidence.",
+"availability": ["Tue 11:00", "Thu 12:30", "Sat 15:00"],
+"video": ""
+},
+{
+"id": "t6",
+"name": "Samuel Okoro",
+"avatar": "https://i.pravatar.cc/120?img=66",
+"languages": ["English"],
+"subjects": ["English"],
+"rate_cfa": 5000,
+"rating": 4.6,
+"bio": "Phonics and reading specialist for ages 3–10.",
+"availability": ["Mon 09:30", "Wed 09:30", "Fri 09:30"],
+"video": ""
+}
+]

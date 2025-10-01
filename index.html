@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Future Stars — We Learn, We Grow, We Shine</title>
+
+<style>
+:root{--pink:#ff4081;--pink-700:#e73370;--bg:#ffe6f0;--card:#fff;--text:#222;--muted:#666;--shadow:0 8px 20px rgba(0,0,0,.08);--radius:12px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:var(--shadow)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand h1{margin:0;font-size:1.6rem;color:var(--pink)} .brand h1::before{content:"⭐ "} .brand p{margin:.2rem 0 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a,.btn{background:var(--pink);color:#fff;padding:.55rem .9rem;border-radius:10px;border:none;cursor:pointer;font-weight:600;text-decoration:none}
+nav a:hover,.btn:hover{background:var(--pink-700)}
+select{padding:.45rem .6rem;border:1px solid #ddd;border-radius:8px}
+section{padding:2rem 0}
+.hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.hero img{width:100%;max-width:520px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.card{background:#fff;border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+#services .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;padding:6vh 12px}
+.modal-content{background:#fff;margin:0 auto;max-width:960px;border-radius:14px;padding:1.25rem}
+.close{float:right;font-size:1.5rem;cursor:pointer;color:var(--pink);background:none;border:none}
+form input,form textarea{width:100%;margin:.5rem 0;padding:.65rem;border:1px solid #ddd;border-radius:10px}
+.hint{color:#666;font-size:.95rem}
+footer{background:#fff;border-top:1px solid #f0cadd;text-align:center;padding:1.25rem;margin-top:12px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="wrap header-row">
+<div class="brand">
+<h1 id="brandText">Future Stars</h1>
+<p id="tagline">We Learn, We Grow, We Shine</p>
+</div>
+<nav>
+<a href="#services">What We Offer</a>
+<a href="#" onclick="openModal('tutors');return false;">Choose a Tutor</a>
+<a href="#" onclick="openModal('studentForm');return false;">Apply (Parent/Student)</a>
+<a href="#" onclick="openModal('teacherForm');return false;">Apply (Teacher)</a>
+<a href="#" onclick="openModal('admin');return false;">Admin</a>
+<select id="langSwitch">
+<option value="en">English</option>
+<option value="fr">Français</option>
+</select>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap">
+<div>
+<h2 id="heroTitle">We Learn, We Grow, We Shine</h2>
+<p id="heroTag">Online lessons for ages 3–18 in English, French, Chinese, and Spanish.</p>
+<button class="btn" onclick="startLesson('Demo Tutor')">🎓 Book Demo Lesson</button>
+</div>
+<img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?q=80&w=1600&auto=format&fit=crop" alt="Students learning in a classroom">
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="wrap">
+<h3>What We Offer</h3>
+<div class="cards">
+<div class="card"><h4>1:1 & Small Groups</h4><p>Personalized classes for kids 3–18.</p></div>
+<div class="card"><h4>Language Tracks</h4><p>English, French, Chinese, Spanish.</p></div>
+<div class="card"><h4>Qualified Tutors</h4><p>Certified teachers, demo lessons, CFA rates.</p></div>
+</div>
+</section>
+
+<!-- TUTORS (dynamic via assets/app.js + data/tutors.json) -->
+<div id="tutors" class="modal"><div class="modal-content">
+<button class="close" onclick="closeModal('tutors')">&times;</button>
+<h3>Choose a Tutor</h3>
+<p class="hint">All prices in CFA. Click 🎓 to book a demo lesson or 📹 to start a full lesson.</p>
+<div id="tutorList">Loading tutors…</div>
+</div></div>
+
+<!-- TEACHER FORM -->
+<div id="teacherForm" class="modal"><div class="modal-content">
+<button class="close" onclick="closeModal('teacherForm')">&times;</button>
+<h3>Teacher Application</h3>
+<form action="https://formspree.io/f/xyznwojj" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="New Teacher Application - Future Stars">
+<input type="hidden" name="_redirect" value="thanks.html">
+<input type="text" name="full_name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="text" name="subjects" placeholder="Subjects">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+<input type="number" name="rate_30_cfa" placeholder="Rate (CFA) / 30 mins" value="3000" required>
+<input type="number" name="rate_60_cfa" placeholder="Rate (CFA) / 1 hour" value="6000" required>
+</div>
+<input type="file" name="photo" accept="image/*" required>
+<input type="file" name="video" accept="video/*">
+<input type="file" name="certificate" accept=".pdf,.doc,.docx,.jpg,.png">
+<label class="hint" style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+<input type="checkbox" required> I accept that your commission is deducted before Wave payout.
+</label>
+<button type="submit" class="btn">Submit</button>
+</form>
+</div></div>
+
+<!-- PARENT FORM -->
+<div id="studentForm" class="modal"><div class="modal-content">
+<button class="close" onclick="closeModal('studentForm')">&times;</button>
+<h3>Parent/Student Application</h3>
+<form action="https://formspree.io/f/mnngdwva" method="POST">
+<input type="hidden" name="_subject" value="New Parent/Student Application - Future Stars">
+<input type="hidden" name="_redirect" value="thanks.html">
+<input type="text" name="learner_name" placeholder="Learner Name" required>
+<input type="number" name="age" placeholder="Age">
+<textarea name="goals" placeholder="Goals"></textarea>
+<button type="submit" class="btn">Submit</button>
+</form>
+</div></div>
+
+<!-- ADMIN (tabs) -->
+<div id="admin" class="modal"><div class="modal-content">
+<button class="close" onclick="closeModal('admin')">&times;</button>
+<h3 style="margin-top:0;">Admin Space</h3>
+
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+<button class="btn" data-tab="apps">Applications</button>
+<button class="btn" data-tab="tutors">Tutors</button>
+<button class="btn" data-tab="payments">Payments</button>
+<button class="btn" data-tab="messages">Messages</button>
+<button class="btn" data-tab="settings">Settings</button>
+</div>
+
+<div id="admin-panels">
+<section data-panel="apps">
+<h4>Form Submissions</h4>
+<p>Open your Formspree dashboards to review submissions.</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<a class="btn" href="https://formspree.io/inbox/xyznwojj" target="_blank" rel="noopener">Teacher Applications</a>
+<a class="btn" href="https://formspree.io/inbox/mnngdwva" target="_blank" rel="noopener">Parent/Student Applications</a>
+<a class="btn" href="https://formspree.io/dashboard" target="_blank" rel="noopener">Open Formspree</a>
+</div>
+<p class="hint" style="margin-top:10px;">Tip: upgrade Formspree to enable file uploads (photo, video, certificate/CV).</p>
+</section>
+
+<section data-panel="tutors" style="display:none;">
+<h4>Tutor Directory</h4>
+<p>Source of truth: <code>data/tutors.json</code>. Use the button to reload after edits.</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+<button class="btn" onclick="window.loadTutors && window.loadTutors()">⟳ Reload Tutors</button>
+<a class="btn" href="data/tutors.json" target="_blank" rel="noopener">View tutors.json</a>
+</div>
+<div id="adminTutorTable" style="overflow:auto; border:1px solid #eee; border-radius:10px; padding:10px;"></div>
+</section>
+
+<section data-panel="payments" style="display:none;">
+<h4>Payments</h4>
+<p>Parents pay via PayDunya. Create a PayLink (product) and paste the URL into each tutor’s <code>paylink</code> field in <code>data/tutors.json</code>.</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;">
+<a class="btn" href="https://dashboard.paydunya.com" target="_blank" rel="noopener">Open PayDunya</a>
+</div>
+<ul style="color:#444;">
+<li>Commission is deducted from each payment.</li>
+<li>Net payouts to teachers are sent via <strong>Wave</strong>.</li>
+<li>Standard prices: 3,000 CFA (30 mins), 6,000 CFA (1 hr).</li>
+</ul>
+</section>
+
+<section data-panel="messages" style="display:none;">
+<h4>Messages</h4>
+<p>Use the site chat (demo) to message parents or teachers.</p>
+<div style="display:flex; gap:8px; flex-wrap:wrap;">
+<button class="btn" onclick="openChat('admin','Admin Team')">💬 Open Admin Chat</button>
+<button class="btn" onclick="openModal('tutors')">💬 Message a Tutor (open Tutors, then click Chat)</button>
+</div>
+<p class="hint" style="margin-top:8px;">For real-time messaging, we can later connect Firebase.</p>
+</section>
+
+<section data-panel="settings" style="display:none;">
+<h4>Settings</h4>
+<ul style="color:#444;">
+<li>Commission policy: teachers understand your commission is deducted before Wave payout.</li>
+<li>Jitsi video: “Book Demo Lesson”/“Start Lesson” spins up a secure room.</li>
+<li>Languages: EN/FR switcher in header.</li>
+</ul>
+<p style="margin-top:6px;">Need browser editing for tutors? That requires a backend. For now, edit <code>data/tutors.json</code> and click “Reload Tutors”.</p>
+</section>
+</div>
+</div></div>
+
+<!-- CHAT -->
+<div id="chatBox" class="modal"><div class="modal-content" style="max-width:520px;">
+<button class="close" onclick="closeModal('chatBox')">&times;</button>
+<h3 id="chatTitle">Chat</h3>
+<div id="chatMessages" style="height:250px;overflow:auto;border:1px solid #ccc;padding:10px;margin:10px 0;"></div>
+<div style="display:flex;gap:8px;">
+<input id="chatInput" placeholder="Type..." />
+<button onclick="sendMessage()" class="btn">Send</button>
+</div>
+</div></div>
+
+<!-- LESSON (Jitsi) -->
+<div id="lessonModal" class="modal"><div class="modal-content">
+<button class="close" onclick="stopLesson()">&times;</button>
+<h3 id="lessonTitle">Lesson Room</h3>
+<div id="jitsiContainer" style="height:600px;"></div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+<input id="inviteUrl" type="text" readonly
+style="flex:1;min-width:260px;padding:10px;border:1px solid #ddd;border-radius:10px;" />
+<button id="copyInviteBtn" class="btn" type="button">Copy invite</button>
+</div>
+</div></div>
+
+<footer><p>© 2025 Future Stars</p></footer>
+
+<!-- External Jitsi API -->
+<script src="https://meet.jit.si/external_api.js"></script>
+
+<!-- Tutors + Admin table -->
+<script src="assets/app.js"></script>
+
+<!-- Inline site logic: modals, chat, Jitsi, admin tabs, translator -->
+<script>
+// -------- Modals --------
+function openModal(id){const el=document.getElementById(id);if(el){el.style.display='block';}}
+function closeModal(id){const el=document.getElementById(id);if(el){el.style.display='none';}}
+// backdrop + ESC close
+window.addEventListener("click",e=>{document.querySelectorAll(".modal").forEach(m=>{if(e.target===m)m.style.display="none";});});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelectorAll(".modal").forEach(m=>m.style.display="none");}});
+
+// -------- Chat (demo) --------
+function openChat(type,name){openModal("chatBox");document.getElementById("chatTitle").innerText=(type==='admin'?"Admin Chat: ":"Chat with ")+name;}
+function sendMessage(){const i=document.getElementById('chatInput'),b=document.getElementById('chatMessages');if(!i||!b)return;const m=i.value.trim();if(!m)return;const p=document.createElement('p');p.textContent="You: "+m;b.appendChild(p);i.value="";b.scrollTop=b.scrollHeight;}
+
+// -------- Jitsi + invite --------
+let jitsiApi=null;
+function startLesson(tutor){openModal('lessonModal');const room="FutureStars_"+tutor.replace(/[^a-z0-9]/gi,'')+"_"+Date.now();const cont=document.getElementById('jitsiContainer');cont.innerHTML="";jitsiApi=new JitsiMeetExternalAPI("meet.jit.si",{roomName:room,parentNode:cont,userInfo:{displayName:"Parent/Student"}});document.getElementById('inviteUrl').value="https://meet.jit.si/"+room;}
+function stopLesson(){if(jitsiApi){try{jitsiApi.dispose();}catch(e){}jitsiApi=null;}closeModal('lessonModal');}
+document.addEventListener("DOMContentLoaded",()=>{const btn=document.getElementById('copyInviteBtn');if(btn){btn.addEventListener('click',()=>{const i=document.getElementById('inviteUrl');i.select();i.setSelectionRange(0,99999);document.execCommand('copy');const old=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=old,900);});}});
+
+// -------- Admin tabs --------
+document.addEventListener("click",e=>{const btn=e.target.closest("button[data-tab]");if(!btn)return;const tab=btn.getAttribute("data-tab");document.querySelectorAll("#admin-panels > section").forEach(s=>s.style.display="none");const p=document.querySelector(`#admin-panels > section[data-panel="${tab}"]`);if(p)p.style.display="block";});
+
+// -------- Translator EN/FR --------
+const translations={fr:{brand:"Étoiles du Futur",tag:"Nous apprenons, nous grandissons, nous brillons",hero:"Nous apprenons, nous grandissons, nous brillons"},en:{brand:"Future Stars",tag:"We Learn, We Grow, We Shine",hero:"We Learn, We Grow, We Shine"}};
+document.getElementById("langSwitch").addEventListener("change",e=>{const l=e.target.value;document.getElementById("brandText").innerText=translations[l].brand;document.getElementById("tagline").innerText=translations[l].tag;document.getElementById("heroTitle").innerText=translations[l].hero;});
+</script>
+</body>
+</html>
